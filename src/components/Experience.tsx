@@ -340,144 +340,134 @@ export function Experience() {
   };
 
   return (
-    <section className="py-20 bg-slate-50 dark:bg-slate-900 relative overflow-hidden" id="experience">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-cyan-50/50 dark:from-blue-950/20 dark:via-transparent dark:to-cyan-950/20"></div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center gap-4 mb-16">
-            <div className="p-3 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl shadow-lg shadow-blue-500/30">
-              <Briefcase className="w-8 h-8 text-white" />
-            </div>
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">Professional Experience</h2>
-              <p className="text-slate-600 dark:text-slate-400 mt-1">14+ years in digital marketing and SEM</p>
-            </div>
+    <section id="experience" className="py-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800" aria-labelledby="experience-heading">
+      <div className="container mx-auto px-4">
+        <h2 id="experience-heading" className="text-4xl md:text-5xl font-bold text-center mb-16 text-slate-900 dark:text-white">
+          Professional Experience
+        </h2>
+
+        {/* Year Range Buttons - Desktop */}
+        <div className="hidden md:flex flex-wrap gap-3 mb-8 justify-center">
+          {yearRanges.map((range) => (
+            <button
+              key={range.value}
+              onClick={() => handleRangeSelect(range.value)}
+              className={`px-6 py-2.5 rounded-xl font-semibold transition-all ${
+                selectedYearRange === range.value && !selectedYear
+                  ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-cyan-600 hover:scale-105"
+              }`}
+            >
+              {range.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Year Dropdown - Mobile */}
+        <div className="md:hidden mb-8">
+          <div className="relative">
+            <button
+              onClick={() => setIsYearDropdownOpen(!isYearDropdownOpen)}
+              className={`w-full px-6 py-3 rounded-xl font-semibold transition-all flex items-center justify-between ${
+                selectedYear
+                  ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+              }`}
+            >
+              <span>{selectedYear ? `Year: ${selectedYear}` : "Select Year"}</span>
+              <ChevronDown className={`w-5 h-5 transition-transform ${isYearDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {isYearDropdownOpen && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-20 max-h-64 overflow-y-auto">
+                <button
+                  onClick={() => {
+                    setSelectedYear(null);
+                    setIsYearDropdownOpen(false);
+                  }}
+                  className={`w-full px-6 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors ${
+                    !selectedYear ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-cyan-400 font-semibold" : "text-slate-700 dark:text-slate-300"
+                  }`}
+                >
+                  All Years
+                </button>
+                {allYears.map((year) => (
+                  <button
+                    key={year}
+                    onClick={() => handleYearSelect(year)}
+                    className={`w-full px-6 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors ${
+                      selectedYear === year ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-cyan-400 font-semibold" : "text-slate-700 dark:text-slate-300"
+                    }`}
+                  >
+                    {year}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Year Range Buttons - Desktop */}
-          <div className="hidden md:flex flex-wrap gap-3 mb-8 justify-center">
-            {yearRanges.map((range) => (
+          {/* Year Range Buttons - Mobile (smaller) */}
+          <div className="flex flex-wrap gap-2 mt-4 justify-center">
+            {yearRanges.slice(1).map((range) => (
               <button
                 key={range.value}
                 onClick={() => handleRangeSelect(range.value)}
-                className={`px-6 py-2.5 rounded-xl font-semibold transition-all ${
+                className={`px-4 py-2 text-sm rounded-lg font-semibold transition-all ${
                   selectedYearRange === range.value && !selectedYear
-                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
-                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-cyan-600 hover:scale-105"
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg"
+                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {range.label}
               </button>
             ))}
           </div>
+        </div>
 
-          {/* Year Dropdown - Mobile */}
-          <div className="md:hidden mb-8">
-            <div className="relative">
-              <button
-                onClick={() => setIsYearDropdownOpen(!isYearDropdownOpen)}
-                className={`w-full px-6 py-3 rounded-xl font-semibold transition-all flex items-center justify-between ${
-                  selectedYear
-                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg"
-                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
-                }`}
-              >
-                <span>{selectedYear ? `Year: ${selectedYear}` : "Select Year"}</span>
-                <ChevronDown className={`w-5 h-5 transition-transform ${isYearDropdownOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {isYearDropdownOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden z-20 max-h-64 overflow-y-auto">
-                  <button
-                    onClick={() => {
-                      setSelectedYear(null);
-                      setIsYearDropdownOpen(false);
-                    }}
-                    className={`w-full px-6 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors ${
-                      !selectedYear ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-cyan-400 font-semibold" : "text-slate-700 dark:text-slate-300"
-                    }`}
-                  >
-                    All Years
-                  </button>
-                  {allYears.map((year) => (
-                    <button
-                      key={year}
-                      onClick={() => handleYearSelect(year)}
-                      className={`w-full px-6 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors ${
-                        selectedYear === year ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-cyan-400 font-semibold" : "text-slate-700 dark:text-slate-300"
-                      }`}
-                    >
-                      {year}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Year Range Buttons - Mobile (smaller) */}
-            <div className="flex flex-wrap gap-2 mt-4 justify-center">
-              {yearRanges.slice(1).map((range) => (
+        {/* Timeline - Desktop Only */}
+        <div className="hidden md:block mb-12">
+          <div className="relative">
+            <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-blue-200 via-cyan-200 to-blue-200 dark:from-blue-900 dark:via-cyan-900 dark:to-blue-900 rounded-full"></div>
+            <div className="relative flex justify-between items-center">
+              {allYears.map((year) => (
                 <button
-                  key={range.value}
-                  onClick={() => handleRangeSelect(range.value)}
-                  className={`px-4 py-2 text-sm rounded-lg font-semibold transition-all ${
-                    selectedYearRange === range.value && !selectedYear
-                      ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg"
-                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                  key={year}
+                  onClick={() => {
+                    setSelectedYear(year);
+                    setSelectedYearRange("all");
+                  }}
+                  className={`relative transition-all duration-300 ${
+                    selectedYear === year
+                      ? "scale-125"
+                      : "hover:scale-110"
                   }`}
                 >
-                  {range.label}
+                  <div
+                    className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm transition-all shadow-lg ${
+                      selectedYear === year
+                        ? "bg-gradient-to-br from-blue-600 to-cyan-600 text-white shadow-blue-500/50 ring-4 ring-blue-200 dark:ring-blue-900"
+                        : filteredExperiences.some(exp => exp.period.includes(year.toString()))
+                        ? "bg-white dark:bg-slate-800 text-blue-600 dark:text-cyan-400 border-2 border-blue-300 dark:border-cyan-700"
+                        : "bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-500"
+                    }`}
+                  >
+                    {year}
+                  </div>
                 </button>
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Timeline - Desktop Only */}
-          <div className="hidden md:block mb-12">
-            <div className="relative">
-              <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-blue-200 via-cyan-200 to-blue-200 dark:from-blue-900 dark:via-cyan-900 dark:to-blue-900 rounded-full"></div>
-              <div className="relative flex justify-between items-center">
-                {allYears.map((year) => (
-                  <button
-                    key={year}
-                    onClick={() => {
-                      setSelectedYear(year);
-                      setSelectedYearRange("all");
-                    }}
-                    className={`relative transition-all duration-300 ${
-                      selectedYear === year
-                        ? "scale-125"
-                        : "hover:scale-110"
-                    }`}
-                  >
-                    <div
-                      className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm transition-all shadow-lg ${
-                        selectedYear === year
-                          ? "bg-gradient-to-br from-blue-600 to-cyan-600 text-white shadow-blue-500/50 ring-4 ring-blue-200 dark:ring-blue-900"
-                          : filteredExperiences.some(exp => exp.period.includes(year.toString()))
-                          ? "bg-white dark:bg-slate-800 text-blue-600 dark:text-cyan-400 border-2 border-blue-300 dark:border-cyan-700"
-                          : "bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-500"
-                      }`}
-                    >
-                      {year}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {filteredExperiences.map((exp, index) => (
-              <ExperienceCard
-                key={index}
-                {...exp}
-                isExpanded={expandedCards.has(index)}
-                onToggle={() => toggleCard(index)}
-              />
-            ))}
-          </div>
+        <div className="space-y-6">
+          {filteredExperiences.map((exp, index) => (
+            <ExperienceCard
+              key={index}
+              {...exp}
+              isExpanded={expandedCards.has(index)}
+              onToggle={() => toggleCard(index)}
+            />
+          ))}
         </div>
       </div>
     </section>

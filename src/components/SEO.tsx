@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Head from "next/head";
 
 interface SEOProps {
   title?: string;
@@ -7,43 +7,39 @@ interface SEOProps {
   url?: string;
 }
 
-// SEO elements that can be used in _document.tsx (returns JSX without Head wrapper)
 export function SEOElements({
-  title = "Hello World",
-  description = "Welcome to my app",
-  image = "/og-image.png",
-  url,
+  title = "Piotr Wierzba - Digital Marketing Expert",
+  description = "Digital Marketing Expert with 10+ years of experience in SEO, SEM, and analytics. Based in Warsaw, Poland. Explore my portfolio and professional experience.",
+  image = "/1000010843.jpg",
+  url = "https://piotrwierzba.online"
 }: SEOProps) {
   return (
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="icon" href="/favicon.ico" />
-
-      {/* Open Graph */}
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      {image && <meta property="og:image" content={image} />}
-      {url && <meta property="og:url" content={url} />}
-      <meta property="og:type" content="website" />
-
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      {image && <meta name="twitter:image" content={image} />}
-
-      {/* Viewport and mobile optimization */}
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta property="og:image" content={image} />
+      <meta property="twitter:card" content="summary_large_image" />
+      <meta property="twitter:url" content={url} />
+      <meta property="twitter:title" content={title} />
+      <meta property="twitter:description" content={description} />
+      <meta property="twitter:image" content={image} />
     </>
   );
 }
 
-// SEO component for use in pages/_app.tsx or individual pages (uses next/head)
-export function SEO(props: SEOProps) {
+export function SEO({
+  title = "Piotr Wierzba - Digital Marketing Expert",
+  description = "Digital Marketing Expert with 10+ years of experience in SEO, SEM, and analytics. Based in Warsaw, Poland. Explore my portfolio and professional experience.",
+  image = "/1000010843.jpg",
+  url = "https://piotrwierzba.online"
+}: SEOProps) {
   return (
     <Head>
-      <SEOElements {...props} />
+      <SEOElements title={title} description={description} image={image} url={url} />
     </Head>
   );
 }

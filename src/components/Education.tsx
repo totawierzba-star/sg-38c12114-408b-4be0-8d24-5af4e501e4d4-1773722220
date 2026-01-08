@@ -3,19 +3,12 @@ import { GraduationCap, MapPin } from "lucide-react";
 export function Education() {
   return (
     <>
-      <section className="py-20 bg-gradient-to-b from-slate-50 to-white" id="education">
-        <div className="container mx-auto px-6">
+      <section id="education" className="py-20 bg-white dark:bg-slate-800" aria-labelledby="education-heading">
+        <div className="container mx-auto px-4">
+          <h2 id="education-heading" className="text-4xl md:text-5xl font-bold text-center mb-16 text-slate-900 dark:text-white">
+            Education
+          </h2>
           <div className="max-w-5xl mx-auto">
-            <div className="flex items-center gap-4 mb-16">
-              <div className="p-3 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl shadow-lg shadow-blue-500/30">
-                <GraduationCap className="w-8 h-8 text-white" />
-              </div>
-              <div>
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900">Education</h2>
-                <p className="text-slate-600 mt-1">Academic background</p>
-              </div>
-            </div>
-
             <div className="group bg-white rounded-3xl p-10 shadow-xl hover:shadow-2xl border border-slate-200 hover:border-blue-300 transition-all duration-500">
               <div className="flex items-start gap-8">
                 <div className="flex-shrink-0">
@@ -49,10 +42,10 @@ export function Education() {
       </section>
 
       {/* Contact Section Placeholder */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-900 relative overflow-hidden" id="contact">
+      <section className="py-20 bg-slate-50 dark:bg-slate-900 relative overflow-hidden" id="contact" aria-labelledby="contact-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <h2 id="contact-heading" className="text-4xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
               Get In Touch
             </h2>
             <p className="text-xl text-slate-600 dark:text-slate-400 mb-8">
