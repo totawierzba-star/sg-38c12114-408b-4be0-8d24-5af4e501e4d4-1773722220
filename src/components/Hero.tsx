@@ -58,7 +58,7 @@ export function Hero() {
 
                 <div className="flex items-center gap-2 text-slate-600">
                   <MapPin className="w-5 h-5 text-blue-500" />
-                  <span>Poznań, Poland</span>
+                  <span>Warsaw, Poland</span>
                 </div>
               </div>
 
@@ -175,7 +175,7 @@ export function Hero() {
                       <Briefcase className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-slate-900">7+</p>
+                      <p className="text-2xl font-bold text-slate-900">10+</p>
                       <p className="text-xs text-slate-600">Years Experience</p>
                     </div>
                   </div>
