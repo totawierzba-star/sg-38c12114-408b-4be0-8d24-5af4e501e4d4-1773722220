@@ -53,7 +53,7 @@ export function Hero() {
 
                 <div className="flex items-center gap-3 text-xl text-slate-700">
                   <Briefcase className="w-6 h-6 text-blue-600" />
-                  <p className="font-semibold">Senior Automation Tester & QA Lead</p>
+                  <p className="font-semibold">Digital Marketing Expert and Leader</p>
                 </div>
 
                 <div className="flex items-center gap-2 text-slate-600">
@@ -63,22 +63,25 @@ export function Hero() {
               </div>
 
               <p className="text-lg text-slate-600 leading-relaxed">
-                Experienced automation tester with <strong className="text-blue-700">7+ years</strong> of expertise in building robust test frameworks, 
-                leading QA teams, and driving quality initiatives across web, mobile, and API testing.
+                Digital Marketing Expert and Leader with <strong className="text-blue-700">10+ years</strong> of experience in SEM, paid search, SEO, 
+                and analytics. Leads cross-functional teams to design data-driven campaigns that improve 
+                ROI, optimize ad spend across Google and Bing, and scale customer acquisition through A/B 
+                testing and performance reporting. Skilled in mentoring teams, aligning marketing strategy 
+                with business goals, and adopting emerging AI tools to drive future growth and efficiency.
               </p>
 
               <div className="flex flex-wrap gap-3">
                 <span className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
-                  Playwright
+                  SEM
                 </span>
                 <span className="px-4 py-2 bg-cyan-100 text-cyan-700 rounded-full text-sm font-semibold">
-                  Selenium
+                  Paid Search
                 </span>
                 <span className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
-                  TypeScript
+                  SEO
                 </span>
                 <span className="px-4 py-2 bg-cyan-100 text-cyan-700 rounded-full text-sm font-semibold">
-                  CI/CD
+                  Analytics
                 </span>
                 <span className="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">
                   Team Leadership
@@ -91,9 +94,23 @@ export function Hero() {
                   className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300"
                   asChild
                 >
-                  <a href="mailto:wierzba.piotrek@gmail.com">
+                  <a href="mailto:piotr.wierzba.kontakt@gmail.com">
                     <Mail className="w-5 h-5 mr-2" />
-                    Get In Touch
+                    piotr.wierzba.kontakt@gmail.com
+                  </a>
+                </Button>
+
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="border-2 border-slate-300 hover:border-blue-600 hover:bg-blue-50 transition-all duration-300"
+                  asChild
+                >
+                  <a href="tel:+48726746258">
+                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    +48 726 746 258
                   </a>
                 </Button>
 
@@ -106,18 +123,6 @@ export function Hero() {
                   <a href="https://www.linkedin.com/in/piotr-wierzba/" target="_blank" rel="noopener noreferrer">
                     <Linkedin className="w-5 h-5 mr-2" />
                     LinkedIn
-                  </a>
-                </Button>
-
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="border-2 border-slate-300 hover:border-slate-600 hover:bg-slate-50 transition-all duration-300"
-                  asChild
-                >
-                  <a href="https://github.com/piotrwierzba" target="_blank" rel="noopener noreferrer">
-                    <Github className="w-5 h-5 mr-2" />
-                    GitHub
                   </a>
                 </Button>
               </div>
