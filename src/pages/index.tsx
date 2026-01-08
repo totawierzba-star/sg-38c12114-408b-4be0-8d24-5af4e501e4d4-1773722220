@@ -1,12 +1,19 @@
-import React from 'react'
+import { Hero } from "@/components/Hero";
+import { Experience } from "@/components/Experience";
+import { SEO } from "@/components/SEO";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-foreground">Hello World</h1>
-        <p className="text-lg text-muted-foreground">This is going to be your softgen app, start by describing your project.</p>
-      </div>
-    </main>
-  )
+    <>
+      <SEO
+        title="Piotr Wierzba - Digital Marketing Expert & SEM Leader"
+        description="Digital Marketing Expert with 10+ years of experience in SEM, paid search, SEO, and analytics. Available for new opportunities."
+        image="/1000010803.jpg"
+      />
+      <main className="min-h-screen">
+        <Hero />
+        <Experience />
+      </main>
+    </>
+  );
 }
