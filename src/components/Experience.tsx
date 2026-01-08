@@ -1,135 +1,87 @@
-import { Briefcase, Calendar } from "lucide-react";
 import { useState, useMemo } from "react";
+import { Briefcase, MapPin, Calendar, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 
 interface ExperienceItemProps {
   title: string;
   company: string;
+  companyUrl?: string;
   location: string;
   period: string;
-  responsibilities?: string[];
-  highlights?: string[];
   startYear: number;
   endYear: number;
+  responsibilities: string[];
 }
 
-function ExperienceItem({ title, company, location, period, responsibilities, highlights }: ExperienceItemProps) {
-  const items = responsibilities || highlights || [];
-  
+function ExperienceItem({ title, company, companyUrl, location, period, responsibilities }: ExperienceItemProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const displayedResponsibilities = isExpanded ? responsibilities : responsibilities.slice(0, 3);
+
   return (
-    <div className="group relative bg-white rounded-2xl p-8 shadow-lg border border-slate-200 hover:shadow-2xl hover:border-blue-400 transition-all duration-300 hover:-translate-y-1">
-      <div className="absolute -left-4 top-8 w-8 h-8 bg-blue-600 rounded-full border-4 border-white shadow-lg group-hover:scale-110 transition-transform"></div>
-      
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+    <div className="group bg-white rounded-2xl p-8 shadow-md hover:shadow-2xl border border-slate-200 hover:border-blue-300 transition-all duration-500">
+      <div className="flex items-start gap-6">
+        <div className="flex-shrink-0">
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform duration-300">
+            <Briefcase className="w-8 h-8 text-white" />
+          </div>
+        </div>
+        
         <div className="flex-1">
-          <h3 className="text-2xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+          <h3 className="text-2xl font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">
             {title}
           </h3>
-          <p className="text-lg text-blue-600 font-semibold mb-1">{company}</p>
-          <p className="text-slate-600">{location}</p>
-        </div>
-        
-        <div className="flex items-center gap-2 text-slate-600 bg-slate-50 px-4 py-2 rounded-lg">
-          <Calendar className="w-4 h-4" />
-          <span className="font-medium">{period}</span>
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        {items.map((item, index) => (
-          <div key={index} className="flex items-start gap-3 group/item">
-            <div className="flex-shrink-0 w-2 h-2 bg-blue-600 rounded-full mt-2 group-hover/item:scale-150 transition-transform"></div>
-            <p className="text-slate-700 leading-relaxed">{item}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-interface TimelineFilterProps {
-  years: number[];
-  selectedRange: [number, number];
-  onRangeChange: (range: [number, number]) => void;
-  totalPositions: number;
-  filteredCount: number;
-}
-
-function TimelineFilter({ years, selectedRange, onRangeChange, totalPositions, filteredCount }: TimelineFilterProps) {
-  const [startYear, endYear] = selectedRange;
-  
-  const timeRanges = [
-    { label: "All Time", range: [years[0], years[years.length - 1]] as [number, number] },
-    { label: "2022-2024", range: [2022, 2024] as [number, number] },
-    { label: "2019-2021", range: [2019, 2021] as [number, number] },
-    { label: "2016-2018", range: [2016, 2018] as [number, number] },
-  ];
-
-  return (
-    <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 rounded-2xl p-8 mb-12 shadow-xl">
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-        <div className="flex-1">
-          <h3 className="text-white text-2xl font-bold mb-2">Filter by Timeline</h3>
-          <p className="text-blue-200">
-            Showing {filteredCount} of {totalPositions} positions
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-3 justify-center lg:justify-end">
-          {timeRanges.map((range) => {
-            const isActive = startYear === range.range[0] && endYear === range.range[1];
-            return (
-              <button
-                key={range.label}
-                onClick={() => onRangeChange(range.range)}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
-                  isActive
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-500/50 scale-105"
-                    : "bg-white/10 text-white hover:bg-white/20 hover:scale-105"
-                }`}
+          <div className="flex items-center gap-2 mb-1">
+            {companyUrl ? (
+              <a 
+                href={companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg text-blue-600 font-semibold hover:text-blue-700 flex items-center gap-1.5 group/link"
               >
-                {range.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                {company}
+                <ExternalLink className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+              </a>
+            ) : (
+              <p className="text-lg text-blue-600 font-semibold">{company}</p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-4 text-slate-600 mb-4">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-blue-500" />
+              {location}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-blue-500" />
+              {period}
+            </span>
+          </div>
+          
+          <ul className="space-y-2.5 mb-4">
+            {displayedResponsibilities.map((responsibility, index) => (
+              <li key={index} className="flex items-start gap-3 text-slate-700 leading-relaxed">
+                <span className="text-blue-600 mt-1.5 flex-shrink-0 font-bold">•</span>
+                <span>{responsibility}</span>
+              </li>
+            ))}
+          </ul>
 
-      <div className="mt-8 relative">
-        <div className="flex items-center justify-between mb-4">
-          {years.map((year, index) => {
-            const isInRange = year >= startYear && year <= endYear;
-            return (
-              <div key={year} className="flex flex-col items-center">
-                <button
-                  onClick={() => {
-                    if (year < startYear) {
-                      onRangeChange([year, endYear]);
-                    } else if (year > endYear) {
-                      onRangeChange([startYear, year]);
-                    }
-                  }}
-                  className={`w-4 h-4 rounded-full transition-all duration-300 cursor-pointer hover:scale-150 ${
-                    isInRange ? "bg-blue-400 shadow-lg shadow-blue-400/50" : "bg-white/30"
-                  }`}
-                />
-                <span className={`mt-2 text-sm font-medium transition-colors ${
-                  isInRange ? "text-white" : "text-blue-200"
-                }`}>
-                  {year}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-        
-        <div className="relative h-1 bg-white/20 rounded-full overflow-hidden">
-          <div
-            className="absolute h-full bg-gradient-to-r from-blue-400 to-blue-600 transition-all duration-500 shadow-lg"
-            style={{
-              left: `${((startYear - years[0]) / (years[years.length - 1] - years[0])) * 100}%`,
-              width: `${((endYear - startYear) / (years[years.length - 1] - years[0])) * 100}%`,
-            }}
-          />
+          {responsibilities.length > 3 && (
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold transition-all hover:gap-3 group/btn"
+            >
+              {isExpanded ? (
+                <>
+                  <ChevronUp className="w-5 h-5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                  Show less
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="w-5 h-5 group-hover/btn:translate-y-0.5 transition-transform" />
+                  Show {responsibilities.length - 3} more
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -139,70 +91,127 @@ function TimelineFilter({ years, selectedRange, onRangeChange, totalPositions, f
 export function Experience() {
   const experiences: ExperienceItemProps[] = [
     {
-      title: "Analityk SEM",
-      company: "RTB House",
+      title: "Founder",
+      company: "ClaimWinger.com",
+      companyUrl: "https://claimwinger.com",
       location: "Warsaw, Poland",
-      period: "Jan 2024 - Present",
-      startYear: 2024,
+      period: "Dec 2025 - Present",
+      startYear: 2025,
       endYear: 2026,
       responsibilities: [
-        "Leading cross-functional initiatives to design scalable SEM strategies that align with global business objectives.",
-        "Analyzing complex datasets to identify trends and opportunities, driving strategic decisions that improve campaign performance.",
-        "Collaborating with international teams to ensure consistent execution of paid search campaigns across multiple markets.",
-        "Championing best practices in SEM, fostering knowledge sharing and continuous improvement within the organization.",
-        "Partnering with product and analytics teams to integrate advanced tracking and attribution models, enhancing measurement accuracy.",
-        "Mentoring team members on advanced SEM techniques, contributing to a culture of innovation and professional growth."
+        "Founded and launched ClaimWinger.com, an innovative platform helping air passengers claim compensation for flight disruptions.",
+        "Developed comprehensive digital marketing strategy combining SEO, SEM, and content marketing to drive customer acquisition.",
+        "Built scalable customer acquisition processes leveraging data-driven insights and conversion optimization techniques.",
+        "Established strategic partnerships with airlines and legal service providers to streamline the claims process.",
+        "Implemented automated claim processing workflows that significantly reduced processing time and improved customer satisfaction.",
+        "Created compelling brand positioning that differentiates ClaimWinger in the competitive flight compensation market."
       ]
     },
     {
-      title: "SEM Team Lead",
-      company: "dentsu",
+      title: "SEM Manager",
+      company: "Performics",
       location: "Warsaw, Poland",
-      period: "Sep 2022 - Dec 2023",
-      startYear: 2022,
-      endYear: 2023,
+      period: "Mar 2025 - Jan 2026",
+      startYear: 2025,
+      endYear: 2026,
       responsibilities: [
-        "Led a team of SEM specialists, fostering collaboration and driving exceptional campaign results for diverse clients.",
-        "Developed comprehensive SEM strategies that balanced performance goals with brand positioning, ensuring alignment with client objectives.",
-        "Analyzed campaign data to uncover insights, guiding strategic pivots that enhanced ROI and client satisfaction.",
-        "Cultivated strong client relationships through transparent communication and proactive problem-solving.",
-        "Implemented training programs to elevate team capabilities, resulting in improved campaign quality and efficiency.",
-        "Collaborated with cross-functional teams to integrate SEM efforts with broader marketing initiatives, creating cohesive customer experiences.",
-        "Spearheaded the adoption of new tools and technologies, streamlining workflows and enhancing team productivity."
+        "Led global SEM team to manage paid search campaigns across Google and Bing with measurable results.",
+        "Developed SEM strategies that significantly increased campaign ROI through bid and keyword optimization.",
+        "Collaborated with cross-functional teams to align search initiatives with broader digital marketing goals.",
+        "Implemented performance reporting and A/B tests to improve click-through and conversion metrics.",
+        "Fostered strong partnerships with creative teams to produce compelling ad content, resulting in elevated engagement and conversion rates.",
+        "Analyzed performance metrics to refine targeting parameters, leading to optimized ad spend and increased campaign efficiency.",
+        "Mentored junior team members on SEM best practices, fostering a culture of learning and continuous improvement within the team.",
+        "Mentored team members in advanced SEM techniques, fostering a collaborative environment that enhanced knowledge sharing and skill development.",
+        "Conducted in-depth market analysis to identify emerging trends, enabling data-driven adjustments to campaign strategies and maximizing ROI."
       ]
     },
     {
-      title: "Performance Marketing Manager",
-      company: "Nationale-Nederlanden",
-      location: "Warsaw, Poland",
-      period: "Sep 2021 - Sep 2022",
+      title: "Chief Marketing Officer",
+      company: "Skycop.com",
+      location: "Vilnius, Lithuania (remotely)",
+      period: "Aug 2024 - Feb 2025",
+      startYear: 2024,
+      endYear: 2025,
+      responsibilities: [
+        "Led an international marketing team to execute global campaigns delivering measurable results across channels.",
+        "Developed and executed a strategic marketing roadmap aligned with company objectives and growth targets.",
+        "Built cross-functional processes that improved campaign coordination and reduced time-to-launch significantly.",
+        "Mentored team members and implemented career development plans that raised team performance and retention.",
+        "Optimized channel mix and budget allocation to drive measurable increases in brand reach and conversion.",
+        "Implemented data-driven campaigns, achieving measurable improvements in customer acquisition and retention, enhancing overall ROI.",
+        "Analyzed market trends and consumer behavior, informing targeted initiatives that significantly elevated market share and competitive advantage.",
+        "Mentored team members to enhance their skills and foster a culture of continuous improvement, leading to noticeable gains in productivity and morale."
+      ]
+    },
+    {
+      title: "Senior SEM Manager",
+      company: "AirHelp",
+      location: "Barcelona, Spain",
+      period: "Sep 2022 - Aug 2024",
+      startYear: 2022,
+      endYear: 2024,
+      responsibilities: [
+        "Managed SEM campaigns across European and global markets optimizing budget allocation for measurable results.",
+        "Developed and executed search marketing strategies that significantly increased website traffic and conversions.",
+        "Led and mentored a cross-functional SEM team to improve campaign efficiency and delivery.",
+        "Implemented advanced analytics and reporting to identify performance gaps and improve ROI.",
+        "Developed a comprehensive keyword strategy, enhancing ad visibility and driving substantial growth in click-through rates.",
+        "Spearheaded initiatives to optimize ad spend, achieving noticeable gains in campaign effectiveness and maximizing ROI across diverse markets.",
+        "Fostered strong partnerships with creative teams to align messaging, resulting in cohesive campaigns that resonated with target audiences."
+      ]
+    },
+    {
+      title: "Business Owner",
+      company: "Costa Blanca Digital Marketing Sociedad Limitad",
+      location: "Orihuela Costa, Spain",
+      period: "Mar 2022 - Dec 2025",
+      startYear: 2022,
+      endYear: 2025,
+      responsibilities: [
+        "Led digital marketing campaigns delivering measurable results across SEO, paid ads, and content strategies.",
+        "Established client acquisition processes that significantly increased recurring revenue.",
+        "Managed project timelines and budgets to ensure on-time delivery and improved cost efficiency.",
+        "Implemented performance tracking and reporting that clarified ROI and guided strategy adjustments."
+      ]
+    },
+    {
+      title: "Performance Manager",
+      company: "Wavemaker",
+      location: "Warsaw, Poland (remotely)",
+      period: "Jan 2021 - Sep 2022",
       startYear: 2021,
       endYear: 2022,
       responsibilities: [
-        "Strategized and executed comprehensive performance marketing campaigns, achieving measurable improvements in customer acquisition and retention.",
-        "Managed substantial budgets, optimizing spend allocation to maximize ROI across paid search, display, and social channels.",
-        "Conducted in-depth analysis of marketing data, translating insights into actionable strategies that drove business growth.",
-        "Collaborated with product and sales teams to align marketing initiatives with business priorities, enhancing cross-functional synergy.",
-        "Fostered relationships with external partners and agencies, ensuring seamless campaign execution and alignment with brand standards.",
-        "Pioneered the integration of advanced analytics tools, improving attribution modeling and campaign measurement accuracy.",
-        "Mentored junior marketers, sharing best practices and fostering a culture of continuous learning and innovation."
+        "Led a five-member team to manage IKEA accounts, improving campaign delivery and coordination.",
+        "Implemented an omnichannel performance strategy that produced measurable results across search and social channels.",
+        "Optimized Google Ads, Bing Ads, and social campaigns to increase revenue and conversion efficiency.",
+        "Analyzed campaign data to identify optimization opportunities and improve overall ROI.",
+        "Implemented data-driven strategies to optimize performance, achieving substantial improvements in campaign effectiveness and client satisfaction.",
+        "Orchestrated successful presentations to stakeholders, securing buy-in for key initiatives that strengthened overall campaign strategies.",
+        "Coordinated with creative teams to enhance ad content, fostering a unified approach that elevated brand messaging and client satisfaction.",
+        "Utilized advanced metrics analysis to refine targeting strategies, leading to noticeable gains in audience reach and conversion rates."
       ]
     },
     {
-      title: "SEM & Social Specialist",
-      company: "Havas Media Group",
+      title: "Digital Coordinator, SEM&Social Consultant",
+      company: "MediaCom",
       location: "Warsaw, Poland",
-      period: "May 2019 - Sep 2021",
+      period: "Jun 2019 - Dec 2020",
       startYear: 2019,
-      endYear: 2021,
+      endYear: 2020,
       responsibilities: [
-        "Designed and implemented integrated SEM and social media campaigns that delivered significant lifts in engagement and conversions.",
-        "Analyzed performance metrics to refine targeting and bidding strategies, achieving cost efficiencies and improved ROI.",
-        "Collaborated with creative teams to develop compelling ad content that resonated with target audiences.",
-        "Managed client relationships, ensuring alignment on campaign goals and delivering transparent performance reporting.",
-        "Spearheaded A/B testing initiatives to identify high-performing creatives and audience segments, driving continuous improvement.",
-        "Optimized campaign structures and settings to enhance ad delivery and maximize budget efficiency.",
-        "Provided strategic recommendations based on market trends and competitive analysis, guiding clients toward data-driven decisions."
+        "Coordinated digital campaigns for Shell, Coca-Cola, Peugeot, Citroën, and DS Automobiles improving campaign efficiency with measurable results.",
+        "Developed targeted SEM and social strategies that increased client engagement and conversion rates.",
+        "Prepared persuasive client presentations that secured new business wins and strengthened client relationships.",
+        "Optimized campaign setups and bidding tactics to reduce wasted spend and improve ROI.",
+        "Collaborated with cross-functional teams to resolve campaign performance issues and enhance reporting accuracy.",
+        "Analyzed campaign data to extract actionable insights, leading to optimized performance and substantial improvements in client KPIs.",
+        "Fostered strong partnerships with clients, enhancing communication and ensuring alignment on project goals for successful outcomes.",
+        "Mentored junior team members, cultivating a collaborative environment that nurtured their professional growth and skill development.",
+        "Streamlined digital campaign processes to enhance efficiency, resulting in marked gains in client satisfaction and increased retention.",
+        "Conducted in-depth analysis of campaign metrics, providing actionable insights that drove measurable improvements in overall performance.",
+        "Fostered teamwork by coordinating with creative and analytics teams, ensuring alignment on project objectives and timely execution."
       ]
     },
     {
@@ -213,7 +222,7 @@ export function Experience() {
       startYear: 2018,
       endYear: 2019,
       responsibilities: [
-        "Engineered SEA and social media strategies that significantly boosted client engagement and ROI.",
+        "Engineered SEA and social media strategies for Peugeot, Citroën, and DS Automobiles that significantly boosted client engagement and ROI.",
         "Conducted detailed data analysis, driving strategic adjustments.",
         "Evaluated campaign performance metrics to identify trends, resulting in targeted adjustments that enhanced client satisfaction and engagement.",
         "Implemented innovative SEM strategies, achieving substantial improvements in click-through rates and overall campaign effectiveness.",
@@ -223,34 +232,14 @@ export function Experience() {
       ]
     },
     {
-      title: "Response SEM&Social Specialist",
-      company: "MediaCom",
-      location: "Warsaw, Poland",
-      period: "Jul 2018 - Oct 2018",
-      startYear: 2018,
-      endYear: 2018,
-      responsibilities: [
-        "Planned and executed SEA and paid social campaigns delivering measurable lifts in engagement and conversions.",
-        "Prepared weekly performance reports that clarified campaign trends and informed budget adjustments.",
-        "Optimized bidding and targeting to improve cost efficiency and campaign reach.",
-        "Coordinated cross-channel testing to identify high-performing creative and audience segments.",
-        "Implemented advanced analytics to refine targeting strategies, resulting in substantial improvements in conversion rates and campaign effectiveness.",
-        "Conducted in-depth A/B testing on ad creatives, enabling data-driven decisions that enhanced user engagement and optimized overall campaign performance.",
-        "Fostered strong relationships with creative teams to streamline content production, ensuring timely delivery of high-quality assets for campaigns.",
-        "Crafted compelling ad copy and visuals that resonated with target audiences, driving noticeable results in click-through rates and customer acquisition.",
-        "Trained junior team members on SEM best practices, fostering a collaborative environment and enhancing overall team capabilities.",
-        "Enhanced campaign performance through targeted optimizations, achieving measurable improvements in ROI and overall engagement."
-      ]
-    },
-    {
       title: "Specjalista ds. SEM",
       company: "MBridge - Marketing Experts",
-      location: "Warsaw",
+      location: "Warsaw, Poland",
       period: "Jan 2018 - Jul 2018",
       startYear: 2018,
       endYear: 2018,
       responsibilities: [
-        "Set up and structured SEA and GDN campaigns to improve ad delivery efficiency for multiple e-commerce clients.",
+        "Set up and structured SEA and GDN campaigns for smyk.com (Poland's largest e-commerce platform for children's accessories) and other e-commerce clients to improve ad delivery efficiency.",
         "Configured and launched paid social campaigns that delivered measurable results against client KPIs.",
         "Optimized campaign settings and bids to reduce cost per conversion and increase conversion volume.",
         "Coordinated with clients to align targeting and creatives, resolving campaign performance issues promptly.",
@@ -301,6 +290,9 @@ export function Experience() {
     }
   ];
 
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
+  const [selectedRange, setSelectedRange] = useState<string>("all");
+
   const allYears = useMemo(() => {
     const years = new Set<number>();
     experiences.forEach(exp => {
@@ -311,51 +303,160 @@ export function Experience() {
     return Array.from(years).sort((a, b) => a - b);
   }, []);
 
-  const [selectedRange, setSelectedRange] = useState<[number, number]>([
-    allYears[0],
-    allYears[allYears.length - 1]
-  ]);
-
   const filteredExperiences = useMemo(() => {
-    return experiences.filter(exp => {
-      // Show experience if it overlaps with selected range
-      return exp.startYear <= selectedRange[1] && exp.endYear >= selectedRange[0];
-    });
-  }, [selectedRange, experiences, allYears]);
+    if (selectedYear !== null) {
+      return experiences.filter(exp => 
+        selectedYear >= exp.startYear && selectedYear <= exp.endYear
+      );
+    }
+
+    if (selectedRange === "2022-2026") {
+      return experiences.filter(exp => exp.startYear >= 2022);
+    } else if (selectedRange === "2019-2021") {
+      return experiences.filter(exp => 
+        (exp.startYear >= 2019 && exp.startYear <= 2021) || 
+        (exp.endYear >= 2019 && exp.endYear <= 2021)
+      );
+    } else if (selectedRange === "2016-2018") {
+      return experiences.filter(exp => exp.endYear <= 2018);
+    }
+
+    return experiences;
+  }, [selectedYear, selectedRange, experiences]);
+
+  const handleYearClick = (year: number) => {
+    setSelectedYear(selectedYear === year ? null : year);
+    setSelectedRange("all");
+  };
+
+  const handleRangeClick = (range: string) => {
+    setSelectedRange(range);
+    setSelectedYear(null);
+  };
 
   return (
-    <section className="py-20 bg-slate-50">
+    <section className="py-20 bg-gradient-to-b from-slate-50 via-white to-slate-50">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-3 bg-blue-600 rounded-xl">
+          <div className="flex items-center gap-4 mb-16">
+            <div className="p-3 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl shadow-lg shadow-blue-500/30">
               <Briefcase className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-4xl font-bold text-slate-900">Professional Experience</h2>
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900">Professional Experience</h2>
+              <p className="text-slate-600 mt-1">10+ years in digital marketing leadership</p>
+            </div>
           </div>
 
-          <TimelineFilter
-            years={allYears}
-            selectedRange={selectedRange}
-            onRangeChange={setSelectedRange}
-            totalPositions={experiences.length}
-            filteredCount={filteredExperiences.length}
-          />
-
-          <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-blue-400 to-blue-600"></div>
+          <div className="mb-16 bg-white rounded-3xl p-8 shadow-xl border border-slate-200">
+            <h3 className="text-xl font-semibold text-slate-900 mb-8 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+              Career Timeline
+            </h3>
             
-            <div className="space-y-12 ml-12">
-              {filteredExperiences.map((exp, index) => (
-                <div
-                  key={index}
-                  className="animate-in fade-in slide-in-from-left-4 duration-500"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <ExperienceItem {...exp} />
-                </div>
-              ))}
+            <div className="flex gap-3 mb-10 flex-wrap">
+              <button
+                onClick={() => handleRangeClick("all")}
+                className={`px-5 py-2.5 rounded-xl font-medium transition-all ${
+                  selectedRange === "all" && selectedYear === null
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:scale-105"
+                }`}
+              >
+                All Time
+              </button>
+              <button
+                onClick={() => handleRangeClick("2022-2026")}
+                className={`px-5 py-2.5 rounded-xl font-medium transition-all ${
+                  selectedRange === "2022-2026"
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:scale-105"
+                }`}
+              >
+                2022-2026
+              </button>
+              <button
+                onClick={() => handleRangeClick("2019-2021")}
+                className={`px-5 py-2.5 rounded-xl font-medium transition-all ${
+                  selectedRange === "2019-2021"
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:scale-105"
+                }`}
+              >
+                2019-2021
+              </button>
+              <button
+                onClick={() => handleRangeClick("2016-2018")}
+                className={`px-5 py-2.5 rounded-xl font-medium transition-all ${
+                  selectedRange === "2016-2018"
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:scale-105"
+                }`}
+              >
+                2016-2018
+              </button>
             </div>
+
+            <div className="relative py-8">
+              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-blue-200 via-blue-300 to-blue-200 -translate-y-1/2 rounded-full"></div>
+              <div className="relative flex justify-between items-center px-2">
+                {allYears.map((year) => {
+                  const isActive = experiences.some(exp => 
+                    year >= exp.startYear && year <= exp.endYear
+                  );
+                  const isSelected = selectedYear === year;
+                  
+                  return (
+                    <button
+                      key={year}
+                      onClick={() => handleYearClick(year)}
+                      className={`relative z-10 transition-all duration-300 ${
+                        isSelected
+                          ? "scale-125"
+                          : "hover:scale-110"
+                      }`}
+                    >
+                      <div
+                        className={`w-5 h-5 rounded-full transition-all duration-300 ${
+                          isSelected
+                            ? "bg-gradient-to-br from-blue-600 to-cyan-600 ring-4 ring-blue-200 shadow-lg shadow-blue-500/50"
+                            : isActive
+                            ? "bg-gradient-to-br from-blue-500 to-cyan-500 hover:ring-2 hover:ring-blue-200 shadow-md"
+                            : "bg-slate-300 hover:bg-slate-400 shadow-sm"
+                        }`}
+                      ></div>
+                      <span
+                        className={`absolute top-8 left-1/2 -translate-x-1/2 text-sm font-semibold whitespace-nowrap transition-all ${
+                          isSelected
+                            ? "text-blue-700 scale-110"
+                            : isActive
+                            ? "text-blue-600"
+                            : "text-slate-500"
+                        }`}
+                      >
+                        {year}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-12 text-center bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-6">
+              <p className="text-slate-700">
+                Showing <span className="font-bold text-blue-700 text-xl">{filteredExperiences.length}</span> of <span className="font-semibold">{experiences.length}</span> positions
+                {selectedYear && <span className="text-blue-600 font-semibold"> for {selectedYear}</span>}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {filteredExperiences.map((experience, index) => (
+              <ExperienceItem
+                key={index}
+                {...experience}
+              />
+            ))}
           </div>
         </div>
       </div>
