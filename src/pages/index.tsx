@@ -1,5 +1,6 @@
 import { Hero } from "@/components/Hero";
 import { Experience } from "@/components/Experience";
+import { Portfolio } from "@/components/Portfolio";
 import { Education } from "@/components/Education";
 import { Navbar } from "@/components/Navbar";
 
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
         <Experience />
         <Education />
+        <Portfolio />
       </main>
     </>
   );
