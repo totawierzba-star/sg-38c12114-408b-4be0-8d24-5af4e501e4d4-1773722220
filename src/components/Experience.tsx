@@ -6,14 +6,13 @@ interface ExperienceItemProps {
   company: string;
   location: string;
   period: string;
-  description: string;
   responsibilities?: string[];
   highlights?: string[];
   startYear: number;
   endYear: number;
 }
 
-function ExperienceItem({ title, company, location, period, description, responsibilities, highlights, startYear, endYear }: ExperienceItemProps) {
+function ExperienceItem({ title, company, location, period, responsibilities, highlights }: ExperienceItemProps) {
   const items = responsibilities || highlights || [];
   
   return (
@@ -34,8 +33,6 @@ function ExperienceItem({ title, company, location, period, description, respons
           <span className="font-medium">{period}</span>
         </div>
       </div>
-
-      <p className="text-slate-700 leading-relaxed mb-6">{description}</p>
 
       <div className="space-y-3">
         {items.map((item, index) => (
@@ -146,7 +143,8 @@ export function Experience() {
       company: "RTB House",
       location: "Warsaw, Poland",
       period: "Jan 2024 - Present",
-      year: 2024,
+      startYear: 2024,
+      endYear: 2026,
       responsibilities: [
         "Leading cross-functional initiatives to design scalable SEM strategies that align with global business objectives.",
         "Analyzing complex datasets to identify trends and opportunities, driving strategic decisions that improve campaign performance.",
@@ -161,7 +159,8 @@ export function Experience() {
       company: "dentsu",
       location: "Warsaw, Poland",
       period: "Sep 2022 - Dec 2023",
-      year: 2022,
+      startYear: 2022,
+      endYear: 2023,
       responsibilities: [
         "Led a team of SEM specialists, fostering collaboration and driving exceptional campaign results for diverse clients.",
         "Developed comprehensive SEM strategies that balanced performance goals with brand positioning, ensuring alignment with client objectives.",
@@ -177,7 +176,8 @@ export function Experience() {
       company: "Nationale-Nederlanden",
       location: "Warsaw, Poland",
       period: "Sep 2021 - Sep 2022",
-      year: 2021,
+      startYear: 2021,
+      endYear: 2022,
       responsibilities: [
         "Strategized and executed comprehensive performance marketing campaigns, achieving measurable improvements in customer acquisition and retention.",
         "Managed substantial budgets, optimizing spend allocation to maximize ROI across paid search, display, and social channels.",
@@ -193,7 +193,8 @@ export function Experience() {
       company: "Havas Media Group",
       location: "Warsaw, Poland",
       period: "May 2019 - Sep 2021",
-      year: 2019,
+      startYear: 2019,
+      endYear: 2021,
       responsibilities: [
         "Designed and implemented integrated SEM and social media campaigns that delivered significant lifts in engagement and conversions.",
         "Analyzed performance metrics to refine targeting and bidding strategies, achieving cost efficiencies and improved ROI.",
@@ -209,7 +210,8 @@ export function Experience() {
       company: "MediaCom",
       location: "Warsaw, Poland",
       period: "Oct 2018 - May 2019",
-      year: 2018,
+      startYear: 2018,
+      endYear: 2019,
       responsibilities: [
         "Engineered SEA and social media strategies that significantly boosted client engagement and ROI.",
         "Conducted detailed data analysis, driving strategic adjustments.",
@@ -225,7 +227,8 @@ export function Experience() {
       company: "MediaCom",
       location: "Warsaw, Poland",
       period: "Jul 2018 - Oct 2018",
-      year: 2018,
+      startYear: 2018,
+      endYear: 2018,
       responsibilities: [
         "Planned and executed SEA and paid social campaigns delivering measurable lifts in engagement and conversions.",
         "Prepared weekly performance reports that clarified campaign trends and informed budget adjustments.",
@@ -244,7 +247,8 @@ export function Experience() {
       company: "MBridge - Marketing Experts",
       location: "Warsaw",
       period: "Jan 2018 - Jul 2018",
-      year: 2018,
+      startYear: 2018,
+      endYear: 2018,
       responsibilities: [
         "Set up and structured SEA and GDN campaigns to improve ad delivery efficiency for multiple e-commerce clients.",
         "Configured and launched paid social campaigns that delivered measurable results against client KPIs.",
@@ -262,7 +266,8 @@ export function Experience() {
       company: "Performance Media",
       location: "Warsaw, Poland",
       period: "Aug 2017 - Dec 2017",
-      year: 2017,
+      startYear: 2017,
+      endYear: 2017,
       responsibilities: [
         "Managed SEA and GDN campaigns for Geberit and Tefal, optimizing bids and targeting for better ad relevance.",
         "Analyzed campaign performance metrics to guide daily adjustments and improve conversion outcomes.",
@@ -279,7 +284,8 @@ export function Experience() {
       company: "Internet Plus",
       location: "Poznań, Poland",
       period: "May 2016 - Jul 2017",
-      year: 2016,
+      startYear: 2016,
+      endYear: 2017,
       responsibilities: [
         "Implemented targeted AdWords campaigns increasing client click-through effectiveness with measurable results.",
         "Optimized keyword bidding and negative keyword lists to reduce wasted spend and improve conversion rates.",
@@ -312,9 +318,10 @@ export function Experience() {
 
   const filteredExperiences = useMemo(() => {
     return experiences.filter(exp => {
+      // Show experience if it overlaps with selected range
       return exp.startYear <= selectedRange[1] && exp.endYear >= selectedRange[0];
     });
-  }, [selectedRange, experiences]);
+  }, [selectedRange, experiences, allYears]);
 
   return (
     <section className="py-20 bg-slate-50">
