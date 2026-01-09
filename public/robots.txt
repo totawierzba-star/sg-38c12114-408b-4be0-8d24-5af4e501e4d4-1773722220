@@ -2,11 +2,12 @@
 User-agent: *
 Allow: /
 
-# Block API routes from indexing
+# Block API routes from indexing (except sitemap)
 Disallow: /api/
+Allow: /api/sitemap.xml
 
 # Sitemap location
-Sitemap: https://piotrwierzba.online/sitemap.xml
+Sitemap: https://piotrwierzba.online/api/sitemap.xml
 
 # Crawl delay (optional, helps with server load)
 Crawl-delay: 1
