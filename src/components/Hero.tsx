@@ -9,7 +9,7 @@ export function Hero() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowStaticImage(true);
-    }, 4000); // Slightly longer than video to prefer onEnded
+    }, 10000); // Extended to 10 seconds for longer videos
 
     return () => clearTimeout(timer);
   }, []);
