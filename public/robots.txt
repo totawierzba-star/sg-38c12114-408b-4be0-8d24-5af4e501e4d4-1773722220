@@ -2,6 +2,9 @@
 User-agent: *
 Allow: /
 
+# Block API routes from indexing
+Disallow: /api/
+
 # Sitemap location
 Sitemap: https://piotrwierzba.online/sitemap.xml
 
