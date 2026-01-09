@@ -135,7 +135,7 @@ export function Experience() {
       title: "SEM Manager",
       company: "Performics",
       location: "Warsaw, Poland",
-      period: "Mar 2025 - Jan 2026",
+      period: "Mar 2025 - Present",
       responsibilities: [
         "Leading SEM strategies and campaign execution for major retail and e-commerce clients",
         "Managing substantial advertising budgets with focus on ROI optimization and performance growth",

@@ -55,33 +55,23 @@ export function Hero() {
             </p>
 
             {/* Contact Tiles */}
-            <div className="flex flex-wrap gap-4 mt-8">
+            <div className="flex flex-wrap justify-center gap-4 mt-8">
               <a
                 href="mailto:piotr.wierzba.kontakt@gmail.com"
-                className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
-                <Mail className="w-5 h-5" />
-                <span className="text-sm">Get in Touch</span>
+                <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <span className="text-slate-700 dark:text-slate-300 font-medium">Email</span>
               </a>
               
               <a
                 href="https://www.linkedin.com/in/piotr-wierzba-4b7623b8/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-700 text-white rounded-lg transition-colors shadow-lg hover:shadow-xl"
+                className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
-                <Linkedin className="w-5 h-5" />
-                <span className="text-sm">LinkedIn</span>
-              </a>
-              
-              <a
-                href="https://github.com/piotrwierzba95"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-700 text-white rounded-lg transition-colors shadow-lg hover:shadow-xl"
-              >
-                <Github className="w-5 h-5" />
-                <span className="text-sm">GitHub</span>
+                <Linkedin className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <span className="text-slate-700 dark:text-slate-300 font-medium">LinkedIn</span>
               </a>
             </div>
           </div>
