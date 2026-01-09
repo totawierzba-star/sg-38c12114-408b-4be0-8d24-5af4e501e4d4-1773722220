@@ -167,7 +167,7 @@ export function Experience() {
       title: "Senior SEM Manager",
       company: "AirHelp",
       companyUrl: "https://airhelp.com",
-      location: "Gdańsk, Poland",
+      location: "Barcelona, Spain",
       period: "Sep 2022 - Aug 2024",
       responsibilities: [
         "Managed €1.5M+ monthly SEM budget across 15+ markets in Europe, US, and APAC regions",
