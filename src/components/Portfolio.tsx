@@ -6,6 +6,14 @@ export function Portfolio() {
 
   const projects = [
     {
+      title: "Biblioterapia.org",
+      category: "Psychology",
+      description: "Dedicated platform for bibliotherapy, featuring scenarios and techniques for using books in therapy and conversations about difficult topics. Supporting mental health through the power of literature.",
+      url: "https://biblioterapia.org",
+      gradient: "from-purple-600 to-pink-600",
+      accentColor: "purple"
+    },
+    {
       title: "ProblemLot.com",
       category: "Passenger Rights",
       description: "Comprehensive guide and expert advice for handling flight disruptions, delays, and cancellations. Helping passengers understand their rights and claim compensation.",
