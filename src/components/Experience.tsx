@@ -201,7 +201,7 @@ export function Experience() {
       location: "Warsaw, Poland",
       period: "Jan 2021 - Sep 2022",
       responsibilities: [
-        "Led performance marketing initiatives for major automotive and FMCG brands including Škoda and Unilever",
+        "Led performance marketing team responsible for Ikea Poland's digital campaigns and customer acquisition strategies",
         "Managed combined budget of €500K+ monthly across Google Ads, Facebook Ads, and programmatic channels",
         "Developed integrated performance strategies aligned with brand objectives and business KPIs",
         "Conducted regular performance reviews and optimization workshops with client stakeholders",
