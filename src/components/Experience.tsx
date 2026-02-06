@@ -218,7 +218,7 @@ export function Experience() {
       location: "Warsaw, Poland",
       period: "Jun 2019 - Dec 2020",
       responsibilities: [
-        "Coordinated digital campaigns for premium brands including P&G, Jeronimo Martins, and MediaMarktSaturn",
+        "Coordinated digital campaigns for premium brands including The Coca Cola Company, Peugeot, Citroen, Bayer, and Shell",
         "Managed day-to-day execution of search, display, and social media advertising campaigns",
         "Collaborated with creative and strategy teams to develop integrated campaign approaches",
         "Monitored campaign performance and provided optimization recommendations to senior management",
